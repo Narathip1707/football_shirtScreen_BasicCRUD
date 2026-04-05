@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ตารางสำหรับระบบสกรีนเสื้อฟุตบอล
+model Order {
+  id           Int      @id @default(autoincrement())
+  customerName String
+  teamName     String
+  shirtNumber  Int
+  screenName   String
+  status       String   @default("Pending")
+  createdAt    DateTime @default(now())
+}
